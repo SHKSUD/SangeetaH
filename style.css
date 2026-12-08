@@ -55,7 +55,15 @@ body {
 .page {
     max-width: 740px;
     margin: 0 auto;
-    padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 8vw, 7rem);
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 8vw, 7rem);
+}
+
+.site-byline {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 /* Header / Hero */
