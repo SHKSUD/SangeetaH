@@ -3,66 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhijit Iyer-Mitra</title>
+    <title>How to Wire the World’s Instant Payment Islands</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section class="landing">
-        <div class="wordmark-container">
-            <h1 id="wordmark">AIM.</h1>
-        </div>
-        <div class="identity-container">
-            <button id="reveal-btn" class="reveal-btn">Who</button>
-            <ul id="identity-list" class="identity-list hidden">
-                <li>Strategic affairs analyst</li>
-                <li>Podcast guest</li>
-                <li>Food enthusiast</li>
-            </ul>
-        </div>
-        
-        <!-- Walking Hawk SVG -->
-        <svg id="hawk" viewBox="0 0 100 100" width="80" height="80" style="position: absolute; pointer-events: none; opacity: 0; z-index: 10;">
-            <g id="hawk-body">
-                <!-- Body -->
-                <path d="M 25 45 C 35 25, 65 30, 75 45 C 85 55, 75 75, 50 75 C 30 75, 15 65, 25 45 Z" fill="#1A1A1A" />
-                <!-- Head -->
-                <circle cx="75" cy="35" r="12" fill="#1A1A1A" />
-                <!-- Beak -->
-                <path d="M 85 35 L 100 38 L 85 45 Z" fill="#1A1A1A" />
-                <!-- Tail -->
-                <path d="M 25 55 L 5 70 L 15 50 Z" fill="#1A1A1A" />
-                <!-- Wing -->
-                <path d="M 40 45 C 50 45, 60 55, 60 65 C 50 60, 40 55, 40 45 Z" fill="#fdfbf7" opacity="0.8" />
-            </g>
-            <!-- Legs (Will be animated via CSS) -->
-            <g class="leg" id="leg-left" style="transform-origin: 45px 70px;">
-                <line x1="45" y1="70" x2="45" y2="90" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-                <line x1="45" y1="90" x2="55" y2="90" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-            </g>
-            <g class="leg" id="leg-right" style="transform-origin: 55px 70px;">
-                <line x1="55" y1="70" x2="55" y2="90" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-                <line x1="55" y1="90" x2="65" y2="90" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-            </g>
-        </svg>
-            <path d="M495.9,139.6c-20.9-10.4-44.4-17.7-69.3-21.4c-35.3-5.2-70-2.4-103.5,6.2c-15.3,3.9-30.3,9.4-44.6,16.5
-            c-3,1.5-6.2,2.3-9.4,2.3c-2.4,0-4.8-0.5-7.1-1.4c-9.1-3.9-16.1-11.7-20-21.3c-4.2-10.4-3.5-22.1,1.9-32.1
-            c7.3-13.4,17.4-24.9,29.3-33.8c12.1-9.1,25.9-15.9,40.4-20c22.1-6.2,45.6-7.3,68.4-3.1c11.7,2.1,23.3,5.7,34.4,10.6
-            c-27.5-18.7-61.1-26.6-94.7-22.4C291.6,23.6,263.3,37.1,240,57.1c-19,16.4-35.1,36.1-47.5,58.2c-9.6,17.1-17.1,35.3-22.4,54.2
-            c-3.1,11.2-5.5,22.6-7.1,34.2c-1.3,9.4-2.1,18.9-2.3,28.4c-0.2,9.6,0.3,19.2,1.3,28.7c1.3,12.5,3.6,24.8,6.8,36.9
-            c3.6,13.8,8.6,27.1,14.8,39.9c12.2,25.1,28.4,48.2,47.8,68.2c19.5,20,41.9,37,66.4,50.1c16.3,8.7,33.4,15.9,51.1,21.5
-            c26.1,8.3,53.4,12.2,81.1,11.7c-31.5-4.4-62.2-16.1-89.9-33.8c-18.4-11.7-35.3-25.6-50.4-41.2c-14.8-15.3-27.9-32.3-39.1-50.6
-            c-12.7-20.9-22.7-43.5-29.6-67.2c-5.2-17.9-8.7-36.3-10.4-55c-1.3-14.5-1.5-29.3-0.5-43.9c1-15.3,3.4-30.4,7.3-45.1
-            c3.9-14.8,9.4-29.1,16.3-42.6c11.7-22.9,26.9-44,44.7-62.4c17.9-18.4,38.6-34.1,61.1-46.3C402.7,85.1,428.1,77,454.4,73
-            C468.1,71,482.1,70.5,495.9,71.5z" fill="#1A1A1A"/>
-            <path d="M239.5,213c-4.4-19.5-12.2-38.2-23.1-55.2c-15.1-23.5-35.1-43.5-58.4-58.4c-17.4-11.1-36.6-19-56.6-23.4
-            c-20.2-4.4-41.1-5.2-61.6-2.3c-15.9,2.2-31.4,6.9-46.3,13.8c-7.3,3.4-14.4,7.4-21.3,11.9c-8.9,5.8-17.4,12.3-25.2,19.5
-            c28.6-6.6,58.2-7.5,87.1-2.7c18.5,3.1,36.5,8.8,53.4,16.9c20,9.6,38.2,22.4,54,37.8c16.1,15.7,29.8,33.9,40.4,53.8
-            c12.2,22.9,20.5,47.8,24.4,73.6c3,19.8,3.9,40,2.6,60.1c-1.3,20-4.7,39.7-10.1,58.8c-4.4,15.6-10.4,30.7-17.9,45.1
-            c-8.3,15.8-18.2,30.7-29.6,44.5c-11.7,14-24.9,26.9-39.2,38.4c-17.9,14.4-37.5,26.7-58.4,36.5c-20.8,9.7-42.8,16.9-65.5,21.3
-            c-13.8,2.7-27.8,4.2-41.9,4.4c29.1-1.1,57.8-8.2,84.4-20.6c23.2-10.8,44.5-25.5,63.1-43.4c18.4-17.6,34.1-38,46.5-60.4
-            c13.2-23.8,22.7-49.6,28-76.3C242.9,268.6,243.6,240.3,239.5,213z" fill="#1A1A1A"/>
-        </svg>
-    </section>
+    <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <article class="page">
+        <!-- Header & Core Thesis -->
+        <header class="hero">
+            <p class="kicker">Finance &amp; Financial Technology · Global Infrastructure</p>
+            <h1>How to Wire the World’s Instant Payment Islands</h1>
+            <p class="subtitle">
+                India’s Unified Payments Interface proved instant money works at billion-person scale.
+                Connecting it to the rest of the world requires making incompatible national financial
+                systems speak the same real-time language.
+            </p>
+
+            <div class="action-bar" aria-label="Download and share article">
+                <a class="action-link action-primary" href="How-to-Wire-the-Worlds-Instant-Payment-Islands.pdf" download="How to Wire the World's Instant Payment Islands.pdf">
+                    Download original PDF
+                </a>
+                <span class="action-sep" aria-hidden="true">·</span>
+                <button class="action-link" type="button" id="copy-link-btn">Copy link</button>
+                <a class="action-link" id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+                <a class="action-link" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+
+            <div class="contrast-grid" aria-label="Domestic UPI versus legacy cross-border banking">
+                <div class="contrast-item">
+                    <span class="label">Domestic UPI</span>
+                    <div class="metric">~2 sec · ₹0 fee</div>
+                    <p class="caption">Nearly 25 billion monthly transactions across one domestic rail.</p>
+                </div>
+                <div class="contrast-item">
+                    <span class="label">Legacy Cross-Border (SWIFT)</span>
+                    <div class="metric">~2 days · ~6% cost</div>
+                    <p class="caption">Correspondent bank hops, FX markups, and overnight compliance queues.</p>
+                </div>
+            </div>
+
+            <p class="lead">
+                More than 70 countries now run domestic Fast Payment Systems—Pix, PayNow, PromptPay, TIPS, FedNow, and UPI—but
+                each was built as a walled garden for one central bank and one currency. As NPCI International (NIPL) expands UPI
+                across 11 foreign markets, the real challenge is not diplomacy; it is distributed-systems engineering.
+            </p>
+        </header>
+
+        <main>
+            <!-- Section 1: Three Bridging Models -->
+            <section class="section" id="bridging-models">
+                <div class="section-head">
+                    <span class="section-num">01</span>
+                    <h2>Three ways to bridge sovereign rails</h2>
+                </div>
+                <p class="section-intro">
+                    Every national switch has different message formats, timeout thresholds, certificates, and identity directories.
+                    Without a global regulator, NIPL and partner central banks have converged on three architectural models.
+                </p>
+
+                <div class="segmented-control" role="tablist" aria-label="Cross-border bridging models">
+                    <button class="segment is-active" role="tab" aria-selected="true" aria-controls="panel-qr" id="tab-qr" tabindex="0">
+                        Merchant QR
+                    </button>
+                    <button class="segment" role="tab" aria-selected="false" aria-controls="panel-bilateral" id="tab-bilateral" tabindex="-1">
+                        Bilateral API
+                    </button>
+                    <button class="segment" role="tab" aria-selected="false" aria-controls="panel-hub" id="tab-hub" tabindex="-1">
+                        Multilateral Hub
+                    </button>
+                </div>
+
+                <div class="model-panels">
+                    <div class="model-panel is-active" role="tabpanel" id="panel-qr" aria-labelledby="tab-qr">
+                        <div class="model-meta">
+                            <span>3–8 sec latency</span>
+                            <span>Unidirectional P2M</span>
+                            <span>Deploys in months</span>
+                        </div>
+                        <p>
+                            The fastest commercial wedge. A foreign merchant acquirer (such as Lyra in France or ACLEDA across 4.5M KHQR
+                            merchants in Cambodia) connects directly to NIPL’s cross-border node, bypassing the host central bank.
+                            Indian travelers pay in rupees while merchants settle locally.
+                        </p>
+                        <p class="tradeoff"><strong>Trade-off:</strong> Acquirer gateway is a single point of failure; no inbound peer-to-peer remittances.</p>
+                    </div>
+
+                    <div class="model-panel" role="tabpanel" id="panel-bilateral" aria-labelledby="tab-bilateral" hidden>
+                        <div class="model-meta">
+                            <span>10–30 sec latency</span>
+                            <span>Bidirectional P2P</span>
+                            <span>Quadratic N(N−1)/2 scaling</span>
+                        </div>
+                        <p>
+                            Two sovereign switches connect over dedicated encrypted gateways—such as India’s UPI linked directly to
+                            Singapore’s PayNow or the UAE’s Aani. Senders push funds using a mobile number or Virtual Payment Address.
+                        </p>
+                        <p class="tradeoff"><strong>Trade-off:</strong> Combinatorial complexity. Maintaining bespoke API versions, key rotations, and bilateral rulebooks creates diplomatic and engineering gridlock.</p>
+                    </div>
+
+                    <div class="model-panel" role="tabpanel" id="panel-hub" aria-labelledby="tab-hub" hidden>
+                        <div class="model-meta">
+                            <span>Sub-60 sec latency</span>
+                            <span>Multi-corridor P2P &amp; P2M</span>
+                            <span>Linear O(N) scaling</span>
+                        </div>
+                        <p>
+                            The scalable endgame. Born from the BIS’s Project Nexus and operationalized via Nexus Global Payments
+                            (India, Singapore, Malaysia, Thailand, Philippines, Indonesia), each country integrates once with a
+                            standardized hub to reach every connected nation.
+                        </p>
+                        <p class="tradeoff"><strong>Trade-off:</strong> Shared central dependency (mitigated by active-active multi-region cloud) shifts the bottleneck from code to multilateral governance.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Live Corridors</th>
+                                <th>Flow</th>
+                                <th>Latency &amp; Scaling</th>
+                                <th>Primary Bottleneck</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Merchant QR</strong></td>
+                                <td>Lyra (FR), ACLEDA (KH), Fonepay (NP), LankaPay (LK)</td>
+                                <td>Unidirectional P2M</td>
+                                <td>3–8s · Commercial acquirer</td>
+                                <td>Acquirer SPOF; no inbound P2P</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bilateral API</strong></td>
+                                <td>UPI–PayNow (SG), UPI–Aani (UAE)</td>
+                                <td>Bidirectional P2P</td>
+                                <td>10–30s · Quadratic <em>N(N−1)/2</em></td>
+                                <td>Bespoke API &amp; treaty maintenance</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Multilateral Hub</strong></td>
+                                <td>Nexus Global Payments (IN, SG, MY, TH, PH, ID)</td>
+                                <td>Multi-corridor P2P &amp; P2M</td>
+                                <td>&lt;60s · Linear <em>O(N)</em></td>
+                                <td>Multilateral scheme governance</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 2: Sub-Ten-Second Engineering -->
+            <section class="section" id="translation-resilience">
+                <div class="section-head">
+                    <span class="section-num">02</span>
+                    <h2>Translating money at sub-ten-second speeds</h2>
+                </div>
+
+                <div class="pillar-grid">
+                    <div class="pillar">
+                        <h3>Protocol &amp; QR Translation</h3>
+                        <p>
+                            Stateless gateways map UPI’s lean XML-over-HTTPS dialect into verbose <strong>ISO 20022</strong> schemas
+                            (<code>pacs.008</code> credit transfers, <code>pacs.002</code> status, <code>camt.053</code> reconciliation)
+                            in milliseconds. At the retail edge, BharatQR harmonizes with <strong>EMVCo</strong> standards and runs
+                            Dynamic Currency Conversion (DCC) so the locked rupee debit appears before PIN entry.
+                        </p>
+                    </div>
+
+                    <div class="pillar">
+                        <h3>Federated Identity</h3>
+                        <p>
+                            Replicating citizen databases across borders is legally untenable. Gateways use federated proxy lookups
+                            (<code>acmt.023</code>): a foreign switch pings NIPL, which resolves the address locally and returns only a
+                            masked beneficiary name and tokenized routing ID.
+                        </p>
+                    </div>
+
+                    <div class="pillar">
+                        <h3>Handling “Ghost Debits”</h3>
+                        <p>
+                            Sovereign banks cannot allow foreign servers to hold two-phase commit locks. Instead, engineers pair
+                            strict <strong>idempotency keys</strong> with the <strong>Saga pattern</strong>: if the destination leg fails
+                            after debiting the sender, an automated status inquiry triggers a compensating return (<code>pacs.004</code>).
+                            FX slippage and push-payment dispute rules remain evolving governance frontiers.
+                        </p>
+                    </div>
+
+                    <div class="pillar">
+                        <h3>Always-On Infrastructure</h3>
+                        <p>
+                            Connecting Mumbai, Singapore, and Paris erases 2 AM maintenance windows. Gateways require
+                            <strong>99.99%+ active-active</strong> multi-region cloud redundancy, dedicated private interconnects to
+                            beat public internet jitter inside a 15-second budget, real-time HSM signing, and elastic edge clusters.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Liquidity, Compliance & Sovereignty -->
+            <section class="section" id="liquidity-compliance">
+                <div class="section-head">
+                    <span class="section-num">03</span>
+                    <h2>The liquidity and compliance bottleneck</h2>
+                </div>
+
+                <blockquote class="pullquote">
+                    “Messages travel at the speed of light, but sovereign fiat money does not. To deliver instant finality,
+                    the architecture decouples real-time clearing from deferred central-bank settlement.”
+                </blockquote>
+
+                <div class="stack-list">
+                    <div class="stack-item">
+                        <h3>Pre-Funded Liquidity &amp; Automated FX</h3>
+                        <p>
+                            Because central banks do not share a real-time gross settlement ledger, settlement banks and Foreign Exchange
+                            Providers (FXPs) maintain pre-funded <strong>Nostro and Vostro pools</strong>. In Nexus, an automated FX
+                            marketplace locks the sharpest live spread (Quote ID valid 60–180s) and fires two synchronized domestic legs.
+                            Treasury APIs monitor pool thresholds and rebalance via wholesale FX swaps and end-of-day SWIFT.
+                        </p>
+                    </div>
+
+                    <div class="stack-item">
+                        <h3>Synchronous Compliance (&lt;15s Window)</h3>
+                        <p>
+                            Instant rails cannot freeze wires for 48 hours. Every transfer clears in-memory fuzzy AML/sanctions screening
+                            in <strong>under 500ms</strong>, transmits FATF Travel Rule fields, and enforces India’s FEMA purpose codes
+                            and LRS caps in real time. Ambiguous hits <strong>hard-fail</strong> immediately, diverting the user to an
+                            asynchronous banking channel.
+                        </p>
+                    </div>
+
+                    <div class="stack-item">
+                        <h3>Data Sovereignty &amp; Handset Security</h3>
+                        <p>
+                            To reconcile RBI’s data-localization rule (foreign processing copies purged within 24 hours) with Europe’s
+                            GDPR export restrictions, engineers use <strong>edge tokenization</strong> and federated vaults so raw PII
+                            never leaves its sovereign cloud. Security begins on the handset—SIM-bound device authentication and encrypted
+                            PINs bridged to mandates like Europe’s PSD2 SCA—backed by mTLS, PKI pinning, DDoS hardening, and millisecond
+                            ML fraud scoring.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Global Stack & Remaining Bottlenecks -->
+            <section class="section" id="global-stack">
+                <div class="section-head">
+                    <span class="section-num">04</span>
+                    <h2>A new stack for global finance</h2>
+                </div>
+
+                <p class="section-intro">
+                    Rather than asking nations to adopt the card duopoly (Visa/Mastercard at 1.5–3.5% fees), legacy SWIFT,
+                    closed-loop private super-apps (Alipay+/WeChat Pay), or unregulated stablecoins, UPI exports
+                    <strong>Digital Public Infrastructure (DPI)</strong>: central banks keep sovereign control over domestic
+                    rails while plugging into an open, account-to-account mesh.
+                </p>
+
+                <p class="export-note">
+                    This also creates an export market for India’s tech ecosystem—from sovereign switch builders
+                    (TCS, Infosys, Mindgate Solutions, FSS) in countries like Namibia, Peru, and Trinidad and Tobago,
+                    to turnkey ISO 20022/QR/FX middleware providers (Juspay, Pine Labs, Cashfree).
+                </p>
+
+                <div class="bottlenecks">
+                    <span class="label">Three bottlenecks to ubiquitous adoption</span>
+                    <ol class="bottleneck-list">
+                        <li>
+                            <strong>Commercial incentive deficit.</strong>
+                            Domestic UPI scaled on a state-subsidized zero-merchant-fee mandate; foreign commercial acquirers need
+                            viable cross-border fee-sharing economics to expand beyond tourist enclaves.
+                        </li>
+                        <li>
+                            <strong>Asymmetric capital control.</strong>
+                            Strict outbound FEMA rules and Tax Collected at Source (TCS) friction make outbound P2P transfers far
+                            harder to scale than inbound remittances.
+                        </li>
+                        <li>
+                            <strong>Uneven rail maturity.</strong>
+                            Interoperability moves only as fast as the slowest switch—seamless with 24/7 rails in Singapore or the
+                            Gulf, but forced back into slower acquirer workarounds in batch-clearing economies.
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <footer class="closing">
+            <p class="closing-statement">
+                The future of global money is neither a single world currency nor a monolithic private network. It is a
+                <strong>federated mesh of sovereign instant-payment islands</strong>—stitched together by sub-second
+                translation engines, automated liquidity pools, and synchronous compliance code.
+            </p>
+            <p class="colophon">Distilled from <em>How to Wire the World’s Instant Payment Islands · UPI Global Interoperability</em></p>
+        </footer>
+    </article>
 
     <script src="script.js"></script>
 </body>
