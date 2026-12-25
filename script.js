@@ -85,4 +85,125 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // 4. Passcode-gated (4488) drag-and-drop file attachment
+    const PASSCODE = "4488";
+    const attachToggleBtn = document.getElementById("attach-toggle-btn");
+    const attachDrawer = document.getElementById("attach-drawer");
+    const passcodeForm = document.getElementById("passcode-form");
+    const passcodeInput = document.getElementById("passcode-input");
+    const passcodeStatus = document.getElementById("passcode-status");
+    const dropzoneArea = document.getElementById("dropzone-area");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+    const attachedList = document.getElementById("attached-list");
+    const attachedFiles = [];
+
+    const formatBytes = (bytes) => {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    };
+
+    const renderAttachedFiles = () => {
+        if (!attachedList) return;
+        attachedList.innerHTML = "";
+        attachedFiles.forEach((entry, idx) => {
+            const li = document.createElement("li");
+            li.className = "attached-item";
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "attached-name";
+            nameSpan.textContent = entry.file.name;
+
+            const metaDiv = document.createElement("div");
+            metaDiv.className = "attached-meta";
+
+            const sizeSpan = document.createElement("span");
+            sizeSpan.textContent = formatBytes(entry.file.size);
+
+            const dlLink = document.createElement("a");
+            dlLink.className = "action-link action-primary";
+            dlLink.href = entry.url;
+            dlLink.download = entry.file.name;
+            dlLink.textContent = "Download";
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "action-link";
+            removeBtn.textContent = "Remove";
+            removeBtn.addEventListener("click", () => {
+                URL.revokeObjectURL(entry.url);
+                attachedFiles.splice(idx, 1);
+                renderAttachedFiles();
+            });
+
+            metaDiv.append(sizeSpan, dlLink, removeBtn);
+            li.append(nameSpan, metaDiv);
+            attachedList.appendChild(li);
+        });
+    };
+
+    const addFiles = (fileList) => {
+        Array.from(fileList || []).forEach((file) => {
+            attachedFiles.push({ file, url: URL.createObjectURL(file) });
+        });
+        renderAttachedFiles();
+    };
+
+    if (attachToggleBtn && attachDrawer) {
+        attachToggleBtn.addEventListener("click", () => {
+            const isHidden = attachDrawer.hidden;
+            attachDrawer.hidden = !isHidden;
+            attachToggleBtn.setAttribute("aria-expanded", String(isHidden));
+            if (isHidden && passcodeInput && !passcodeForm.hidden) {
+                passcodeInput.focus();
+            }
+        });
+    }
+
+    if (passcodeForm) {
+        passcodeForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (passcodeInput.value.trim() === PASSCODE) {
+                passcodeForm.hidden = true;
+                dropzoneArea.hidden = false;
+                passcodeStatus.textContent = "";
+            } else {
+                passcodeStatus.textContent = "Incorrect passcode";
+                passcodeInput.select();
+            }
+        });
+    }
+
+    if (dropzone && fileInput) {
+        dropzone.addEventListener("click", () => fileInput.click());
+        dropzone.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                fileInput.click();
+            }
+        });
+        fileInput.addEventListener("change", () => {
+            addFiles(fileInput.files);
+            fileInput.value = "";
+        });
+        ["dragenter", "dragover"].forEach((evtName) => {
+            dropzone.addEventListener(evtName, (event) => {
+                event.preventDefault();
+                dropzone.classList.add("is-dragover");
+            });
+        });
+        ["dragleave", "drop"].forEach((evtName) => {
+            dropzone.addEventListener(evtName, (event) => {
+                event.preventDefault();
+                dropzone.classList.remove("is-dragover");
+            });
+        });
+        dropzone.addEventListener("drop", (event) => {
+            if (event.dataTransfer?.files?.length) {
+                addFiles(event.dataTransfer.files);
+            }
+        });
+    }
 });

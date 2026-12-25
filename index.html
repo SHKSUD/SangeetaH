@@ -31,6 +31,24 @@
                 <button class="action-link" type="button" id="copy-link-btn">Copy link</button>
                 <a class="action-link" id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
                 <a class="action-link" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span class="action-sep" aria-hidden="true">·</span>
+                <button class="action-link" type="button" id="attach-toggle-btn" aria-expanded="false" aria-controls="attach-drawer">Attach file</button>
+            </div>
+
+            <div class="attach-drawer" id="attach-drawer" hidden>
+                <form class="passcode-row" id="passcode-form">
+                    <input type="password" inputmode="numeric" maxlength="4" id="passcode-input" placeholder="Passcode" aria-label="Passcode" autocomplete="off">
+                    <button class="action-link action-primary" type="submit">Unlock</button>
+                    <span class="attach-status" id="passcode-status" role="status" aria-live="polite"></span>
+                </form>
+
+                <div class="dropzone-area" id="dropzone-area" hidden>
+                    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop files here or click to browse">
+                        <input type="file" id="file-input" multiple hidden>
+                        <p class="dropzone-text">Drop files here, or <span class="dropzone-browse">browse</span></p>
+                    </div>
+                    <ul class="attached-list" id="attached-list"></ul>
+                </div>
             </div>
 
             <div class="contrast-grid" aria-label="Domestic UPI versus legacy cross-border banking">
