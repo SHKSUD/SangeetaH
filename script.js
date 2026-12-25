@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 4. Passcode-gated (4488) drag-and-drop file attachment
+    // 4. Passcode-gated (4488) Dropbox-like shared file drawer
     const PASSCODE = "4488";
     const attachToggleBtn = document.getElementById("attach-toggle-btn");
     const attachDrawer = document.getElementById("attach-drawer");
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dropzone = document.getElementById("dropzone");
     const fileInput = document.getElementById("file-input");
     const attachedList = document.getElementById("attached-list");
-    const attachedFiles = [];
+    let activePasscode = "";
 
     const formatBytes = (bytes) => {
         if (bytes < 1024) return `${bytes} B`;
@@ -105,37 +105,41 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     };
 
-    const renderAttachedFiles = () => {
+    const renderAttachedFiles = (files) => {
         if (!attachedList) return;
         attachedList.innerHTML = "";
-        attachedFiles.forEach((entry, idx) => {
+        files.forEach((entry) => {
             const li = document.createElement("li");
             li.className = "attached-item";
 
             const nameSpan = document.createElement("span");
             nameSpan.className = "attached-name";
-            nameSpan.textContent = entry.file.name;
+            nameSpan.textContent = entry.name;
 
             const metaDiv = document.createElement("div");
             metaDiv.className = "attached-meta";
 
             const sizeSpan = document.createElement("span");
-            sizeSpan.textContent = formatBytes(entry.file.size);
+            sizeSpan.textContent = formatBytes(entry.size);
 
             const dlLink = document.createElement("a");
             dlLink.className = "action-link action-primary";
-            dlLink.href = entry.url;
-            dlLink.download = entry.file.name;
+            dlLink.href = entry.downloadUrl || entry.url;
+            dlLink.download = entry.name;
+            dlLink.target = "_blank";
+            dlLink.rel = "noopener noreferrer";
             dlLink.textContent = "Download";
 
             const removeBtn = document.createElement("button");
             removeBtn.type = "button";
             removeBtn.className = "action-link";
             removeBtn.textContent = "Remove";
-            removeBtn.addEventListener("click", () => {
-                URL.revokeObjectURL(entry.url);
-                attachedFiles.splice(idx, 1);
-                renderAttachedFiles();
+            removeBtn.addEventListener("click", async () => {
+                await fetch(`/api/files?url=${encodeURIComponent(entry.url)}`, {
+                    method: "DELETE",
+                    headers: { "x-passcode": activePasscode },
+                });
+                await loadSharedFiles();
             });
 
             metaDiv.append(sizeSpan, dlLink, removeBtn);
@@ -144,11 +148,41 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    const addFiles = (fileList) => {
-        Array.from(fileList || []).forEach((file) => {
-            attachedFiles.push({ file, url: URL.createObjectURL(file) });
-        });
-        renderAttachedFiles();
+    const loadSharedFiles = async () => {
+        try {
+            const res = await fetch("/api/files", {
+                headers: { "x-passcode": activePasscode },
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            renderAttachedFiles(data.files || []);
+        } catch {
+            // Ignore network errors when offline
+        }
+    };
+
+    const addFiles = async (fileList) => {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        const dropText = dropzone?.querySelector(".dropzone-text");
+        if (dropText) dropText.textContent = "Uploading…";
+        try {
+            for (const file of files) {
+                await fetch("/api/upload", {
+                    method: "POST",
+                    headers: {
+                        "x-passcode": activePasscode,
+                        "x-filename": encodeURIComponent(file.name),
+                    },
+                    body: file,
+                });
+            }
+            await loadSharedFiles();
+        } finally {
+            if (dropText) {
+                dropText.innerHTML = 'Drop files here, or <span class="dropzone-browse">browse</span>';
+            }
+        }
     };
 
     if (attachToggleBtn && attachDrawer) {
@@ -163,12 +197,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (passcodeForm) {
-        passcodeForm.addEventListener("submit", (event) => {
+        passcodeForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             if (passcodeInput.value.trim() === PASSCODE) {
+                activePasscode = PASSCODE;
                 passcodeForm.hidden = true;
                 dropzoneArea.hidden = false;
                 passcodeStatus.textContent = "";
+                await loadSharedFiles();
             } else {
                 passcodeStatus.textContent = "Incorrect passcode";
                 passcodeInput.select();
