@@ -113,6 +113,13 @@ document.addEventListener("DOMContentLoaded", () => {
             size: 162000,
             pinned: true,
         },
+        {
+            name: "STPI_AI_Facilitators_Original_Structure_Revised_Redline.pdf",
+            url: "STPI_AI_Facilitators_Original_Structure_Revised_Redline.pdf",
+            downloadUrl: "STPI_AI_Facilitators_Original_Structure_Revised_Redline.pdf",
+            size: 988910,
+            pinned: true,
+        },
     ];
 
     const renderAttachedFiles = (files) => {
