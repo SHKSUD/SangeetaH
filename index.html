@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Sovereign Rail: How India Is Engineering—and Selling—the Future of Cross-Border Money</title>
+    <title>STPI · AI Facilitators Skilling Program (v3.1)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,21 +33,17 @@
             </div>
         </div>
 
-        <!-- Header & Core Thesis -->
+        <!-- Header & Core Overview -->
         <header class="hero">
-            <p class="kicker">Special Report · Two-Part Investigation</p>
-            <h1>The Sovereign Rail: How India Is Engineering—and Selling—the Future of Cross-Border Money</h1>
+            <p class="kicker">Software Technology Parks of India (STPI) · MeitY · December 2026</p>
+            <h1>AI Facilitators Skilling Program</h1>
             <p class="subtitle">
-                A two-part investigation into the distributed-systems architecture and international adoption
-                strategy behind UPI’s global expansion.
+                Under the AI Talent Mission · Revised Version 3.1 (Final Clean Edition). Prepared for MeitY appraisal and implementation.
             </p>
 
-            <div class="action-bar" aria-label="Download and share article">
-                <a class="action-link action-primary" href="Connecting-Sovereign-Rails-Sangeeta-Hemrajani.pdf" download="Connecting Sovereign Rails — Sangeeta Hemrajani.pdf">
-                    Download original PDF
-                </a>
-                <a class="action-link" href="STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf" download="STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf">
-                    Download STPI Proposal (v3.1)
+            <div class="action-bar" aria-label="Download and share document">
+                <a class="action-link action-primary" href="STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf" download="STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf">
+                    Download PDF (v3.1)
                 </a>
                 <span class="action-sep" aria-hidden="true">·</span>
                 <button class="action-link" type="button" id="copy-link-btn">Copy link</button>
@@ -55,338 +51,245 @@
                 <a class="action-link" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
 
-            <div class="contrast-grid" aria-label="Domestic UPI versus legacy cross-border banking">
+            <div class="contrast-grid" aria-label="Key program targets and budget">
                 <div class="contrast-item">
-                    <span class="label">Domestic UPI</span>
-                    <div class="metric">~2 sec · ₹0 fee</div>
-                    <p class="caption">Nearly 25 billion monthly transactions across one domestic rail.</p>
+                    <span class="label">Target Scale (1 Year)</span>
+                    <div class="metric">50,000+ certified</div>
+                    <p class="caption">~72,000 enrolled (7,200/mo × 10 months) with a 30% non-completion buffer.</p>
                 </div>
                 <div class="contrast-item">
-                    <span class="label">Legacy Cross-Border (SWIFT)</span>
-                    <div class="metric">~2 days · &gt;6% cost</div>
-                    <p class="caption">Correspondent bank hops, FX markups, and overnight compliance queues.</p>
+                    <span class="label">Total Budget (incl. GST)</span>
+                    <div class="metric">Rs. 27.59 Cr</div>
+                    <p class="caption">Rs. 5,518 / certified · Rs. 3,832 / enrolled (excl. optional NCVET).</p>
                 </div>
             </div>
 
             <p class="lead">
-                More than 70 countries now run domestic instant-payment systems—Pix, PayNow, PromptPay, TIPS, FedNow, and UPI—yet
-                moving money across borders remains slow and expensive. As NPCI International (NIPL) expands UPI across 10 live
-                foreign markets, it must solve two distinct problems: wiring incompatible sovereign switches in under 15 seconds,
-                and convincing foreign central banks, acquirers, and travelers to adopt another nation’s digital public infrastructure.
+                Leveraging <strong>75 STPI centres</strong> and <strong>27 Centres of Entrepreneurship (CoEs)</strong>, the program
+                trains <strong>5,000 working professionals</strong> (~70%) and <strong>2,200 students/graduates</strong> (~30%) every
+                month across 12 parallel streams—with at least 30% women participation.
             </p>
         </header>
 
         <main>
-            <!-- Part 1, Section 1: Three Bridging Models -->
-            <section class="section" id="bridging-models">
+            <!-- Section 01: Programme Architecture & Modules -->
+            <section class="section" id="modules">
                 <div class="section-head">
                     <span class="section-num">01</span>
-                    <h2>Part 1 · Three ways to bridge sovereign rails</h2>
+                    <h2>Programme architecture &amp; six modules</h2>
                 </div>
                 <p class="section-intro">
-                    Every national switch has different message formats, timeout thresholds, certificates, and identity directories.
-                    Without a global regulator, NIPL and partner central banks have converged on three architectural models.
+                    Each learner clears at least <strong>3 modules</strong> (M1 mandatory) across ~50 hrs/module—combining
+                    government-owned SCORM/xAPI e-resources, 3-tier mentor-led live clinics, browser SSO cloud labs (~20 hrs/module),
+                    evaluated projects, and proctored end-of-module exams. Certificates issue via DigiLocker at no extra cost.
                 </p>
-
-                <div class="segmented-control" role="tablist" aria-label="Cross-border bridging models">
-                    <button class="segment is-active" role="tab" aria-selected="true" aria-controls="panel-qr" id="tab-qr" tabindex="0">
-                        Merchant QR
-                    </button>
-                    <button class="segment" role="tab" aria-selected="false" aria-controls="panel-bilateral" id="tab-bilateral" tabindex="-1">
-                        Bilateral API
-                    </button>
-                    <button class="segment" role="tab" aria-selected="false" aria-controls="panel-hub" id="tab-hub" tabindex="-1">
-                        Multilateral Hub
-                    </button>
-                </div>
-
-                <div class="model-panels">
-                    <div class="model-panel is-active" role="tabpanel" id="panel-qr" aria-labelledby="tab-qr">
-                        <div class="model-meta">
-                            <span>3–8 sec latency</span>
-                            <span>Unidirectional P2M</span>
-                            <span>Deploys in months</span>
-                        </div>
-                        <p>
-                            The fastest commercial wedge. A foreign merchant acquirer (such as Lyra in France or ACLEDA across 4.5M KHQR
-                            merchants in Cambodia) connects directly to NIPL’s cross-border node, bypassing the host central bank.
-                            Indian travelers pay in rupees while merchants settle locally. For foreign visitors inside India, NPCI
-                            uses <strong>UPI One World</strong>, a prepaid wallet linked to UPI.
-                        </p>
-                        <p class="tradeoff"><strong>Trade-off:</strong> Acquirer gateway is a single point of failure; no inbound peer-to-peer remittances.</p>
-                    </div>
-
-                    <div class="model-panel" role="tabpanel" id="panel-bilateral" aria-labelledby="tab-bilateral" hidden>
-                        <div class="model-meta">
-                            <span>10–30 sec latency</span>
-                            <span>Bidirectional P2P</span>
-                            <span>Quadratic N(N−1)/2 scaling</span>
-                        </div>
-                        <p>
-                            Two sovereign switches connect over dedicated encrypted gateways—such as India’s UPI linked directly to
-                            Singapore’s PayNow and Nepal’s NPI (with UAE’s Aani integrating). Senders push funds using a mobile number
-                            or Virtual Payment Address (<code>name@bank</code>).
-                        </p>
-                        <p class="tradeoff"><strong>Trade-off:</strong> Combinatorial complexity. Maintaining bespoke API versions, key rotations, and bilateral rulebooks creates diplomatic and engineering gridlock.</p>
-                    </div>
-
-                    <div class="model-panel" role="tabpanel" id="panel-hub" aria-labelledby="tab-hub" hidden>
-                        <div class="model-meta">
-                            <span>Sub-60 sec latency</span>
-                            <span>Multi-corridor P2P &amp; P2M</span>
-                            <span>Linear O(N) scaling</span>
-                        </div>
-                        <p>
-                            The scalable endgame. Born from the BIS’s Project Nexus and operationalized via <strong>Nexus Global Payments</strong>
-                            (6 founding central banks: India, Malaysia, Philippines, Singapore, Thailand, and Indonesia; live operations slated for 2027),
-                            each country integrates once with a standardized hub to reach every connected nation.
-                        </p>
-                        <p class="tradeoff"><strong>Trade-off:</strong> Shared central dependency (mitigated by active-active multi-region cloud) shifts the bottleneck from code to multilateral governance.</p>
-                    </div>
-                </div>
 
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Model</th>
-                                <th>Live Corridors</th>
-                                <th>Flow</th>
-                                <th>Latency &amp; Scaling</th>
-                                <th>Primary Bottleneck</th>
+                                <th>Module</th>
+                                <th>Focus Area</th>
+                                <th>Hours</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Merchant QR</strong></td>
-                                <td>Lyra (FR), ACLEDA (KH), Fonepay (NP), LankaPay (LK)</td>
-                                <td>Unidirectional P2M</td>
-                                <td>3–8s · Commercial acquirer</td>
-                                <td>Acquirer SPOF; no inbound P2P</td>
+                                <td><strong>M1 (Mandatory)</strong></td>
+                                <td>Applied AI &amp; Responsible AI Foundations (lifecycle, bias, safety, privacy)</td>
+                                <td>~50 hrs</td>
                             </tr>
                             <tr>
-                                <td><strong>Bilateral API</strong></td>
-                                <td>UPI–PayNow (SG), UPI–NPI (NP), UPI–Aani (UAE, integrating)</td>
-                                <td>Bidirectional P2P</td>
-                                <td>10–30s · Quadratic <em>N(N−1)/2</em></td>
-                                <td>Bespoke API &amp; treaty maintenance</td>
+                                <td><strong>M2</strong></td>
+                                <td>Data &amp; Cloud for AI (pipelines, data quality, cloud infra)</td>
+                                <td>~50 hrs</td>
                             </tr>
                             <tr>
-                                <td><strong>Multilateral Hub</strong></td>
-                                <td>Nexus Global Payments (6 central banks; live 2027)</td>
-                                <td>Multi-corridor P2P &amp; P2M</td>
-                                <td>&lt;60s · Linear <em>O(N)</em></td>
-                                <td>Multilateral scheme governance</td>
+                                <td><strong>M3</strong></td>
+                                <td>Generative AI &amp; LLM Integration (prompting, APIs, RAG, fine-tuning)</td>
+                                <td>~50 hrs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>M4</strong></td>
+                                <td>AI Agents &amp; Workflow Automation (orchestration, enterprise workflows)</td>
+                                <td>~50 hrs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>M5</strong></td>
+                                <td>Evaluation, Testing &amp; Operations (MLOps/LLMOps, reliability, cost control)</td>
+                                <td>~50 hrs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>M6</strong></td>
+                                <td>Security, Governance &amp; Compliance (DPDP, access control, audits)</td>
+                                <td>~50 hrs</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- Part 1, Section 2: Sub-Ten-Second Engineering -->
-            <section class="section" id="translation-resilience">
+            <!-- Section 02: Delivery & Partner Model -->
+            <section class="section" id="delivery">
                 <div class="section-head">
                     <span class="section-num">02</span>
-                    <h2>Translating money at sub-ten-second speeds</h2>
+                    <h2>Partner &amp; mobilisation model</h2>
                 </div>
 
                 <div class="pillar-grid">
                     <div class="pillar">
-                        <h3>Protocol &amp; QR Translation</h3>
-                        <p>
-                            Stateless gateways map UPI’s lean XML-over-HTTPS dialect into verbose <strong>ISO 20022</strong> schemas
-                            (<code>pacs.008</code> credit transfers, <code>pacs.002</code> status, <code>camt.053</code> reconciliation)
-                            in milliseconds—unlocking automated B2B invoice reconciliation. BharatQR harmonizes with <strong>EMVCo</strong>
-                            standards and runs Dynamic Currency Conversion (DCC) so the locked rupee debit appears before PIN entry.
-                        </p>
+                        <h3>Employers &amp; STPI Units</h3>
+                        <p><strong>40,000 enrolled (55.6%)</strong> across IT/ITeS/ESDM/GCCs and STP/EHTP registered units.</p>
                     </div>
-
                     <div class="pillar">
-                        <h3>Federated Identity</h3>
-                        <p>
-                            Replicating citizen databases across borders is legally untenable. Gateways use federated proxy lookups
-                            (<code>acmt.023</code>): a foreign switch pings NIPL, which resolves the address locally and returns only a
-                            masked beneficiary name and tokenized routing ID.
-                        </p>
+                        <h3>Academic Institutions</h3>
+                        <p><strong>17,000 enrolled (23.6%)</strong> across ~100 engineering and computer-science colleges.</p>
                     </div>
-
                     <div class="pillar">
-                        <h3>Handling “Ghost Debits”</h3>
-                        <p>
-                            Sovereign banks cannot allow foreign servers to hold two-phase commit locks. Instead, engineers pair
-                            strict <strong>idempotency keys</strong> with the <strong>Saga pattern</strong>: if the destination leg fails
-                            after debiting the sender, an automated status inquiry triggers a compensating return (<code>pacs.004</code>).
-                            FX slippage and push-payment dispute rules remain evolving governance frontiers.
-                        </p>
+                        <h3>Industry, MSMEs &amp; CoEs</h3>
+                        <p><strong>10,000 enrolled (13.9%)</strong> via STPI Forge, SAHAYAK, associations, and CoE networks.</p>
                     </div>
-
                     <div class="pillar">
-                        <h3>Always-On Infrastructure</h3>
-                        <p>
-                            Connecting Mumbai, Singapore, and Paris erases 2 AM maintenance windows. Gateways require
-                            <strong>99.99%+ active-active</strong> multi-region cloud redundancy, dedicated private interconnects to
-                            beat public internet jitter inside a 15-second budget, real-time HSM signing, and elastic edge clusters.
-                        </p>
+                        <h3>Open Enrolment</h3>
+                        <p><strong>5,000 enrolled (6.9%)</strong> for eligible graduates and independent learners beyond metros.</p>
                     </div>
                 </div>
             </section>
 
-            <!-- Part 1, Section 3: Liquidity, Compliance & Sovereignty -->
-            <section class="section" id="liquidity-compliance">
+            <!-- Section 03: Budgetary Consideration -->
+            <section class="section" id="budget">
                 <div class="section-head">
                     <span class="section-num">03</span>
-                    <h2>The liquidity and compliance bottleneck</h2>
+                    <h2>Budgetary consideration (72k enrolled / 50k+ certified)</h2>
+                </div>
+                <p class="section-intro">
+                    All figures in Rs. Crore (GST @ 18%). Government IP vests on all SCORM/xAPI e-resources for zero-license reuse on
+                    the AI Skilling portal. Optional NCVET joint certification: Rs. 300/certified learner (<strong>Rs. 1.50 Cr + GST</strong>, outside total).
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Budget Head</th>
+                                <th>Base (Cr)</th>
+                                <th>GST 18%</th>
+                                <th>Total (Cr)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Mentor Remuneration*</strong><br><span class="label">6 lead tracks × 12 mo</span></td>
+                                <td>8.87</td>
+                                <td>1.60</td>
+                                <td>10.47</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Creation of e-Resources</strong><br><span class="label">EN/HI + 6 subs, 54 labs, 9,000 Qs</span></td>
+                                <td>2.81</td>
+                                <td>0.51</td>
+                                <td>3.31</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Learning Platform</strong><br><span class="label">LMS, SSO, DigiLocker APIs</span></td>
+                                <td>0.60</td>
+                                <td>0.11</td>
+                                <td>0.71</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Cloud Labs</strong><br><span class="label">2.16L × Rs. 150 + Rs. 0.32 Cr setup</span></td>
+                                <td>3.56</td>
+                                <td>0.64</td>
+                                <td>4.20</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Bandwidth &amp; CDN</strong><br><span class="label">~15L hrs adjusted for drop-out</span></td>
+                                <td>0.85</td>
+                                <td>0.15</td>
+                                <td>1.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Proctored Exams &amp; Certs</strong><br><span class="label">2.16L × Rs. 100 + 10,800 seats</span></td>
+                                <td>2.59</td>
+                                <td>0.47</td>
+                                <td>3.06</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7. Project Evaluation</strong><br><span class="label">2.16L reviews × Rs. 100</span></td>
+                                <td>2.16</td>
+                                <td>0.39</td>
+                                <td>2.55</td>
+                            </tr>
+                            <tr>
+                                <td><strong>8. PMU (12 Staff × 12 mo)</strong></td>
+                                <td>0.94</td>
+                                <td>0.17</td>
+                                <td>1.11</td>
+                            </tr>
+                            <tr>
+                                <td><strong>9. STPI Management Fees</strong></td>
+                                <td>1.00</td>
+                                <td>0.18</td>
+                                <td>1.18</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TOTAL (excl. NCVET)</strong></td>
+                                <td><strong>23.38</strong></td>
+                                <td><strong>4.21</strong></td>
+                                <td><strong>27.59</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="export-note" style="margin-top: 1.5rem;">
+                    <strong>*Budget-neutral upgrade:</strong> Shifting Head 1 to a 3-tier graded mentor model (Lead + Associate Facilitators + Query TAs)
+                    frees ~Rs. 3.5 Cr for human project reviews (Rs. 300–400 after AI pre-screening), GPU/API headroom in M3 &amp; M5, and LMS licensing.
+                </p>
+            </section>
+
+            <!-- Section 04: 2-Gate Rollout & Payment Milestones -->
+            <section class="section" id="rollout">
+                <div class="section-head">
+                    <span class="section-num">04</span>
+                    <h2>Feasibility verdict &amp; 2-gate rollout</h2>
                 </div>
 
                 <blockquote class="pullquote">
-                    “Messages travel at the speed of light, but sovereign fiat money does not. To deliver instant finality,
-                    the architecture decouples real-time clearing from deferred central-bank settlement.”
+                    “Overall Feasibility Score: 6.5 / 10 (Conditional GO as written) → 9 / 10 with the 2-Gate Rollout Plan.”
                 </blockquote>
-
-                <div class="stack-list">
-                    <div class="stack-item">
-                        <h3>Pre-Funded Liquidity &amp; Automated FX</h3>
-                        <p>
-                            Because central banks do not share a real-time gross settlement ledger, settlement banks and Foreign Exchange
-                            Providers (FXPs) maintain pre-funded <strong>Nostro and Vostro pools</strong>. In Nexus, an automated FX
-                            marketplace locks the sharpest live spread (Quote ID valid 60–180s) and fires two synchronized domestic legs.
-                            Treasury APIs monitor pool thresholds and rebalance via wholesale FX swaps and end-of-day SWIFT.
-                        </p>
-                    </div>
-
-                    <div class="stack-item">
-                        <h3>Synchronous Compliance (&lt;15s Window)</h3>
-                        <p>
-                            Instant rails cannot freeze wires for 48 hours. Every transfer clears in-memory fuzzy AML/sanctions screening
-                            in <strong>under 500ms</strong>, transmits FATF Travel Rule fields, and enforces India’s FEMA purpose codes
-                            and LRS caps in real time. Ambiguous hits <strong>hard-fail</strong> immediately, diverting the user to an
-                            asynchronous banking channel.
-                        </p>
-                    </div>
-
-                    <div class="stack-item">
-                        <h3>Data Sovereignty &amp; Handset Security</h3>
-                        <p>
-                            To reconcile RBI’s data-localization rule (foreign processing copies purged within 24 hours) with Europe’s
-                            GDPR export restrictions, engineers use <strong>edge tokenization</strong> and federated vaults so raw PII
-                            never leaves its sovereign cloud. Security begins on the handset—SIM-bound device authentication and encrypted
-                            PINs bridged to mandates like Europe’s PSD2 SCA—backed by mTLS, PKI pinning, DDoS hardening, and millisecond
-                            ML fraud scoring.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Part 2, Section 4: Positioning & Land-and-Expand Ladder -->
-            <section class="section" id="adoption-strategy">
-                <div class="section-head">
-                    <span class="section-num">04</span>
-                    <h2>Part 2 · Selling “sovereignty-as-a-service”</h2>
-                </div>
-
-                <p class="section-intro">
-                    Between the Western card duopoly (1.5–3.5% fees) and SWIFT, China’s closed-loop super-apps (Alipay+, WeChat Pay),
-                    and borderless stablecoins, NIPL positions UPI as <strong>open, non-extractive Digital Public Infrastructure (DPI)</strong>:
-                    partner nations keep full monetary sovereignty while plugging into an account-to-account mesh.
-                </p>
 
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Buyer Tier</th>
-                                <th>Core Value Proposition</th>
-                                <th>Product Packaging</th>
-                                <th>Anchor Markets</th>
+                                <th>Gate</th>
+                                <th>Duration &amp; Scale</th>
+                                <th>Exit Criteria Before Scaling</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Tier 1: Tourism-Dollar Hunter</strong><br><span class="label">Acquirers</span></td>
-                                <td>Capture Indian outbound travel spend with zero core-banking overhaul</td>
-                                <td>Merchant QR acceptance (EMVCo / BharatQR edge routing)</td>
-                                <td>France (Lyra), UAE (Network Int’l), Cambodia (ACLEDA)</td>
+                                <td><strong>Gate 1 · Pilot</strong></td>
+                                <td>90 days · 1,500–2,000 learners · 2 modules (M1 + M3)</td>
+                                <td>Validate real drop-out, GPU/LLM burn/learner, LMS stability &amp; review turnaround (&le; 7 days).</td>
                             </tr>
                             <tr>
-                                <td><strong>Tier 2: Corridor Bank</strong><br><span class="label">Remittance Hubs</span></td>
-                                <td>Sub-2% instant diaspora remittances, higher retention, formalizing cash flows</td>
-                                <td>Bilateral P2P bridges, Nexus hub &amp; UPI One World</td>
-                                <td>Singapore (PayNow), Nepal (NPI), UAE (Aani), ASEAN</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Tier 3: Sovereign Modernizer</strong><br><span class="label">Central Banks</span></td>
-                                <td>National financial inclusion and monetary sovereignty without vendor lock-in</td>
-                                <td>Full sovereign UPI-like domestic instant-rail builds</td>
-                                <td>Namibia, Peru, Trinidad &amp; Tobago</td>
+                                <td><strong>Gate 2 · Full Scale</strong></td>
+                                <td>12 months · 72,000 enrolled → 50,000+ certified</td>
+                                <td>Confirm 3-tier mentors, Phase 0 readiness (8–12 wks) &amp; employer-protected hours in MoUs.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-            </section>
 
-            <!-- Part 2, Section 5: Sovereign Objections, Ecosystem & Last-Mile Gap -->
-            <section class="section" id="sovereign-objections">
-                <div class="section-head">
-                    <span class="section-num">05</span>
-                    <h2>Overcoming objections &amp; the last-mile gap</h2>
-                </div>
-
-                <div class="pillar-grid">
-                    <div class="pillar">
-                        <h3>1. Data Sovereignty</h3>
-                        <p>
-                            <em>“Will connecting expose our citizens’ records?”</em> Solved via federated proxy lookups and edge
-                            tokenization—satisfying both RBI localization and GDPR.
-                        </p>
-                    </div>
-                    <div class="pillar">
-                        <h3>2. Integration Trauma</h3>
-                        <p>
-                            <em>“Will banks rip out legacy cores?”</em> Stateless ISO 20022 and EMVCo translation gateways absorb
-                            the complexity while keeping cores intact.
-                        </p>
-                    </div>
-                    <div class="pillar">
-                        <h3>3. Security &amp; Compliance</h3>
-                        <p>
-                            <em>“How do we stop fraud in real time?”</em> Hardware-grade handset auth (bridged to PSD2 SCA),
-                            &lt;500ms sanctions screening, and automated reversals.
-                        </p>
-                    </div>
-                    <div class="pillar">
-                        <h3>4. The “Zero-MDR” Trap</h3>
-                        <p>
-                            Foreign banks fear margin destruction. NIPL must sell a dual-track narrative: free utility at home,
-                            viable fee-sharing and FX spreads abroad.
-                        </p>
-                    </div>
-                </div>
-
-                <p class="export-note" style="margin-top: 2rem;">
-                    <strong>Statecraft meets ecosystem:</strong> Sovereign diplomacy signs the MoU, while India’s private tech
-                    ecosystem—switch builders (TCS, Infosys, Mindgate Solutions, FSS) and TSP middleware providers (Juspay,
-                    Pine Labs, Cashfree)—turns it into multi-year global export contracts.
-                </p>
-
-                <div class="bottlenecks">
-                    <span class="label">The last-mile marketing &amp; structural gaps</span>
+                <div class="bottlenecks" style="margin-top: 2rem;">
+                    <span class="label">Recommended outcome-linked payment milestones</span>
                     <ol class="bottleneck-list">
-                        <li>
-                            <strong>MoU-to-transaction lag &amp; hardware:</strong> Central-bank agreements still require foreign
-                            acquirers to push POS terminal firmware updates and train cashiers.
-                        </li>
-                        <li>
-                            <strong>The “Visa sticker” problem:</strong> Without a single unmistakable global acceptance mark at
-                            foreign registers, travelers default to plastic.
-                        </li>
-                        <li>
-                            <strong>The “silent product” problem:</strong> UPI International is switched off by default per bank
-                            account, requires live SIM roaming, and faces opaque issuing-bank forex markups (1.5–3.5% + GST).
-                        </li>
-                        <li>
-                            <strong>Asymmetric capital &amp; rail maturity:</strong> Outbound FEMA/TCS rules slow P2P outflows,
-                            and batch-clearing economies force slower acquirer-only workarounds.
-                        </li>
+                        <li><strong>20% — Phase 0 Readiness:</strong> Approved e-resources, live LMS/cloud-lab SSO, and pilot mentor onboarding.</li>
+                        <li><strong>30% — Active Enrolment:</strong> Verified cohort onboarding and minimum module progress thresholds.</li>
+                        <li><strong>30% — Competency Assessment:</strong> Proctored exam completion and rubric-reviewed project turnaround (&le; 7 days).</li>
+                        <li><strong>20% — Certification &amp; Audit:</strong> DigiLocker issuance plus clean STPI/CoE 5% quality audit.</li>
                     </ol>
                 </div>
             </section>
@@ -394,11 +297,10 @@
 
         <footer class="closing">
             <p class="closing-statement">
-                India has already won the engineering argument—proving sovereign, real-time public infrastructure can
-                outperform private incumbents at scale. Winning global retail finance will go to the nation that packages
-                <strong>sovereignty, commercial upside, and effortless checkout trust</strong> into a product the world wants to buy.
+                After Month 12, all government-owned SCORM/xAPI modules move to <strong>self-paced mode on the AI Skilling portal</strong>
+                at near-zero marginal cost—kept current through an annual ~10% refresh and employer co-funded cohorts.
             </p>
-            <p class="colophon">Distilled from <em>The Sovereign Rail · Two-Part Series on UPI Interoperability &amp; Adoption Strategy</em></p>
+            <p class="colophon">Prepared for MeitY appraisal · <em>STPI · AI Facilitators Skilling Program (v3.1)</em></p>
         </footer>
     </article>
 
