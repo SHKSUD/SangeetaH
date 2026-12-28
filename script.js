@@ -105,6 +105,16 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     };
 
+    const PINNED_HUB_FILES = [
+        {
+            name: "STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf",
+            url: "STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf",
+            downloadUrl: "STPI_AI_Facilitators_Proposal_v3.1_Final_Clean_28th.pdf",
+            size: 162000,
+            pinned: true,
+        },
+    ];
+
     const renderAttachedFiles = (files) => {
         if (!attachedList) return;
         attachedList.innerHTML = "";
@@ -130,35 +140,42 @@ document.addEventListener("DOMContentLoaded", () => {
             dlLink.rel = "noopener noreferrer";
             dlLink.textContent = "Download";
 
-            const removeBtn = document.createElement("button");
-            removeBtn.type = "button";
-            removeBtn.className = "action-link";
-            removeBtn.textContent = "Remove";
-            removeBtn.addEventListener("click", async () => {
-                await fetch(`/api/files?url=${encodeURIComponent(entry.url)}`, {
-                    method: "DELETE",
-                    headers: { "x-passcode": activePasscode },
-                });
-                await loadSharedFiles();
-            });
+            metaDiv.append(sizeSpan, dlLink);
 
-            metaDiv.append(sizeSpan, dlLink, removeBtn);
+            if (!entry.pinned) {
+                const removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.className = "action-link";
+                removeBtn.textContent = "Remove";
+                removeBtn.addEventListener("click", async () => {
+                    await fetch(`/api/files?url=${encodeURIComponent(entry.url)}`, {
+                        method: "DELETE",
+                        headers: { "x-passcode": activePasscode },
+                    });
+                    await loadSharedFiles();
+                });
+                metaDiv.append(removeBtn);
+            }
+
             li.append(nameSpan, metaDiv);
             attachedList.appendChild(li);
         });
     };
 
     const loadSharedFiles = async () => {
+        let remoteFiles = [];
         try {
             const res = await fetch("/api/files", {
                 headers: { "x-passcode": activePasscode },
             });
-            if (!res.ok) return;
-            const data = await res.json();
-            renderAttachedFiles(data.files || []);
+            if (res.ok) {
+                const data = await res.json();
+                remoteFiles = data.files || [];
+            }
         } catch {
             // Ignore network errors when offline
         }
+        renderAttachedFiles([...PINNED_HUB_FILES, ...remoteFiles]);
     };
 
     const addFiles = async (fileList) => {
